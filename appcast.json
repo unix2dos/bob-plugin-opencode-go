@@ -1,0 +1,13 @@
+{
+  "identifier": "local.translate.opencodemodels.go",
+  "versions": [
+    {
+      "version": "1.1.1",
+      "desc": "统一服务图标，新增模型、模式和推理强度说明。",
+      "sha256": "dd034c2a956d6c4b3cfe825a86aef4542f173c6ad4cf3f69c8ddd56289875785",
+      "url": "https://github.com/unix2dos/bob-plugin-opencode-go/releases/download/v1.1.1/OpenCode-Go-1.1.1.bobplugin",
+      "minBobVersion": "1.21.0",
+      "timestamp": 1797408196823
+    }
+  ]
+}

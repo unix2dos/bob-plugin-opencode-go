@@ -1,0 +1,8 @@
+.DS_Store
+dist/
+*.bobplugin
+*.bobconfig
+.env
+.env.*
+node_modules/
+*.log

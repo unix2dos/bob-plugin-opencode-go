@@ -1,0 +1,153 @@
+{
+  "identifier": "local.translate.opencodemodels.go",
+  "category": "translate",
+  "name": "OpenCode Go",
+  "author": "Local · Codex",
+  "minBobVersion": "1.21.0",
+  "version": "1.1.1",
+  "summary": "适用于 OpenCode Go 的第三方流式翻译插件。",
+  "icons": [
+    {
+      "identifier": "go",
+      "type": "file",
+      "filePath": "icon.png"
+    }
+  ],
+  "options": [
+    {
+      "identifier": "model",
+      "type": "menu",
+      "title": "翻译模型",
+      "defaultValue": "claude-haiku-5-5",
+      "menuValues": [
+        {
+          "title": "Claude Haiku 5.5",
+          "value": "claude-haiku-5-5",
+          "defaultPluginName": "Go · Claude Haiku 5.5",
+          "defaultPluginIconIdentifier": "go"
+        },
+        {
+          "title": "Grok 4.7",
+          "value": "grok-4.7",
+          "defaultPluginName": "Go · Grok 4.7",
+          "defaultPluginIconIdentifier": "go"
+        },
+        {
+          "title": "GPT-6 Luna",
+          "value": "gpt-6-luna",
+          "defaultPluginName": "Go · GPT-6 Luna",
+          "defaultPluginIconIdentifier": "go"
+        },
+        {
+          "title": "DeepSeek V4.1 Flash",
+          "value": "deepseek-v4.1-flash",
+          "defaultPluginName": "Go · DeepSeek V4.1 Flash",
+          "defaultPluginIconIdentifier": "go"
+        },
+        {
+          "title": "Gemini 4 Argon",
+          "value": "gemini-4-argon",
+          "defaultPluginName": "Go · Gemini 4 Argon",
+          "defaultPluginIconIdentifier": "go"
+        },
+        {
+          "title": "自定义模型",
+          "value": "custom",
+          "defaultPluginName": "Go · 自定义模型",
+          "defaultPluginIconIdentifier": "go"
+        }
+      ],
+      "isKeyOption": true,
+      "desc": "选择负责翻译的模型。每项服务只调用所选模型。"
+    },
+    {
+      "identifier": "mode",
+      "type": "menu",
+      "title": "翻译模式",
+      "defaultValue": "quick",
+      "menuValues": [
+        {
+          "title": "快速翻译",
+          "value": "quick"
+        },
+        {
+          "title": "精准翻译",
+          "value": "precise"
+        },
+        {
+          "title": "技术翻译",
+          "value": "technical"
+        },
+        {
+          "title": "自定义提示词",
+          "value": "custom"
+        }
+      ],
+      "desc": "快速模式直接给出译文，精准模式强调上下文和术语，技术模式保留代码和命令。"
+    },
+    {
+      "identifier": "effort",
+      "type": "menu",
+      "title": "推理强度",
+      "defaultValue": "auto",
+      "menuValues": [
+        {
+          "title": "自动（推荐）",
+          "value": "auto"
+        },
+        {
+          "title": "关闭（支持的模型）",
+          "value": "none"
+        },
+        {
+          "title": "低",
+          "value": "low"
+        },
+        {
+          "title": "中",
+          "value": "medium"
+        },
+        {
+          "title": "高",
+          "value": "high"
+        }
+      ],
+      "desc": "档位越高，可能等得越久。自动档下，Haiku 和 Grok 用低档，GPT-6 Luna 快译关闭推理。"
+    },
+    {
+      "identifier": "apiKey",
+      "type": "text",
+      "title": "OpenCode Go API Key",
+      "textConfig": {
+        "type": "secure",
+        "placeholderText": "OpenCode Go API Key"
+      },
+      "desc": "仅发送至 opencode.ai。验证会用当前模型试译一句英文，消耗少量 Go 额度。"
+    },
+    {
+      "identifier": "customModel",
+      "type": "text",
+      "title": "自定义模型 ID",
+      "textConfig": {
+        "type": "visible",
+        "placeholderText": "仅选择「自定义模型」时生效，如 grok-4.7"
+      },
+      "desc": "填写 Go 的文本模型 ID，无需填写网址。"
+    },
+    {
+      "identifier": "customPrompt",
+      "type": "text",
+      "title": "自定义提示词",
+      "textConfig": {
+        "type": "visible",
+        "height": 78,
+        "placeholderText": "仅在自定义模式生效。例如：译成 $targetLang，保留产品名，语气自然。",
+        "keyWords": [
+          "$sourceLang",
+          "$targetLang"
+        ]
+      },
+      "desc": "可使用 $sourceLang 和 $targetLang。原文由 Bob 单独传入，无需在此粘贴。"
+    }
+  ]
+}
